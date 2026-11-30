@@ -4,7 +4,7 @@
 
 ![Winner agreement across two H100 sweeps, with median latency for eight 64 KiB tensors](results/overview.png)
 
-For **4–32 tensors**, packed fusion won through **8 MiB per tensor** in both runs. Separate calls won at **16 MiB**. With two tensors, the runs disagreed at 2 and 4 MiB. The fitted cost model picked the faster strategy in **19/20** and **18/20** held-out configurations.
+For **4–32 tensors**, packed fusion won through **8 MiB per tensor** in both runs. Separate calls won at **16 MiB**. With two tensors, the runs disagreed at 2 and 4 MiB. The fitted cost model picked the faster strategy in **19/20** and **18/20** held-out configurations, a modest gain of **3 and 1 correct picks**, respectively, over always choosing packed fusion.
 
 [Raw measurements](results/benchmark-topology/raw.csv) · [Latency by tensor size](results/benchmark-topology/latency.png) · [Break-even heatmap](results/benchmark-topology/break_even.png) · [Reproduce the experiment](#reproduce)
 
@@ -26,7 +26,7 @@ Packing and unpacking had phase medians of 19.7 µs and 70.2 µs in the instrume
 
 For 4, 8, 16, and 32 tensors, packed fusion won at every measured tensor size through 8 MiB in both runs. Separate calls won at 16 MiB. The measured crossover bracket is therefore **8–16 MiB per tensor** for those counts. With two tensors, the first run favored separate calls at every size. The repeat run favored packing at 2 and 4 MiB, with ratios of 1.11× and 1.03×. Absolute latencies differed between allocations, and the two-tensor result was less stable than the 4–32 tensor result.
 
-The model picked the faster strategy on 19 of 20 held-out configurations in the first run and 18 of 20 in the repeat run. Always selecting packed fusion would have picked 16 and 17 correctly, respectively. The repeat model fit $\alpha = 23.1$ µs and $\beta = 302.9$ GB/s, with an average penalty of 1.73 µs across the held-out configurations. The fitted bandwidth describes the model's linear term.
+The model picked the faster strategy on 19 of 20 held-out configurations in the first run and 18 of 20 in the repeat run. Always choosing packed fusion got 16 of 20 right in the first run and 17 of 20 in the repeat. The model's improvement was modest on this split, with accuracy increasing from 80% to 95% in the first run and from 85% to 90% in the repeat. The repeat model fit $\alpha = 23.1$ µs and $\beta = 302.9$ GB/s, with an average penalty of 1.73 µs across the held-out configurations. The fitted bandwidth describes the model's linear term.
 
 [Repeat raw CSV](results/benchmark-topology/raw.csv) · [Latency graph](results/benchmark-topology/latency.png) · [Break-even heatmap](results/benchmark-topology/break_even.png) · [Held-out predictions](results/benchmark-topology/predictions.csv) · [First run results](results/benchmark)
 
