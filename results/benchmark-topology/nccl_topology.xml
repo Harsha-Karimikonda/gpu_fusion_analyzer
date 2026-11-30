@@ -1,0 +1,23 @@
+<system version="1">
+  <cpu host_hash="0xef6a2ef3266e23f7" numaid="-1" arch="x86_64" vendor="GenuineIntel" familyid="6" modelid="143">
+    <pci busid="0000:0f:00.0" class="0x03" link_speed="" link_width="">
+      <gpu dev="0" sm="90" rank="0" gdr="1">
+        <nvlink target="0000:1c:00.0" count="5" tclass="0x068000"/>
+        <nvlink target="0000:1b:00.0" count="5" tclass="0x068000"/>
+        <nvlink target="0000:1a:00.0" count="4" tclass="0x068000"/>
+        <nvlink target="0000:1d:00.0" count="4" tclass="0x068000"/>
+      </gpu>
+    </pci>
+    <nic>
+      <net name="eth0" dev="0" latency="0" speed="10000" port="0" guid="0x0" maxconn="65536" gdr="0"/>
+    </nic>
+    <pci busid="0000:89:00.0" class="0x03" link_speed="" link_width="">
+      <gpu dev="1" sm="90" rank="1" gdr="1">
+        <nvlink target="0000:1b:00.0" count="5" tclass="0x068000"/>
+        <nvlink target="0000:1d:00.0" count="4" tclass="0x068000"/>
+        <nvlink target="0000:1c:00.0" count="5" tclass="0x068000"/>
+        <nvlink target="0000:1a:00.0" count="4" tclass="0x068000"/>
+      </gpu>
+    </pci>
+  </cpu>
+</system>

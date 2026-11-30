@@ -1,0 +1,23 @@
+{
+  "started_utc": "2026-11-26T16:32:18.397191+00:00",
+  "mode": "h2d",
+  "smoke": false,
+  "dtype": "float32",
+  "world_size": 1,
+  "warmups": 20,
+  "samples": 100,
+  "phase_samples": 30,
+  "benchmark_sha256": "3669ff840d5cc5e6a5e982c98d5b2fba3ea66940554d48b22983ff4b1a0415d1",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "nccl": null,
+  "gpu_names": [
+    "NVIDIA A100-SXM4-80GB"
+  ],
+  "nvidia_smi": "Thu Nov 26 16:32:18 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 620.70.06              KMD Version: 620.70.06     CUDA UMD Version: 13.5     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA A100-SXM4-80GB          On  |   00000000:5F:00.0 Off |                    0 |\n| N/A   34C    P0             68W /  500W |     423MiB /  81920MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A               1      C   /bin/dumb-init                          416MiB |\n+-----------------------------------------------------------------------------------------+",
+  "topology": "\u001b[4mGPU0\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \t\t\t\tN/A\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks",
+  "nccl_env": {
+    "NCCL_VERSION": "2.25.1-1"
+  },
+  "correctness": "passed"
+}

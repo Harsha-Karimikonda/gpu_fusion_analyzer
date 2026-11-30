@@ -1,0 +1,72 @@
+{
+  "training_sizes_bytes": [
+    4096,
+    16384,
+    32768,
+    131072,
+    262144,
+    1048576,
+    2097152,
+    8388608,
+    16777216
+  ],
+  "holdout_sizes_bytes": [
+    8192,
+    65536,
+    524288,
+    4194304
+  ],
+  "alpha_us": 39.401840677205165,
+  "bandwidth_gb_s": 360.1869085050423,
+  "communication_us_per_mib": 2.9111996445182315,
+  "copy_coefficient_order": [
+    "intercept_us",
+    "us_per_tensor",
+    "us_per_mib"
+  ],
+  "pack_coefficients": [
+    29.88787731481485,
+    0.1819857735058421,
+    0.6835618250308303
+  ],
+  "unpack_coefficients": [
+    45.98626851851854,
+    6.095300290594901,
+    0.5155799577207685
+  ],
+  "held_out_count": 20,
+  "winner_accuracy": 0.95,
+  "mean_penalty_us": 1.7975499999999998,
+  "max_penalty_us": 35.95099999999999,
+  "mean_penalty_percent": 1.0720952841048028,
+  "crossing_brackets_bytes": {
+    "2": [],
+    "4": [
+      [
+        8388608,
+        16777216
+      ]
+    ],
+    "8": [
+      [
+        8388608,
+        16777216
+      ]
+    ],
+    "16": [
+      [
+        8388608,
+        16777216
+      ]
+    ],
+    "32": [
+      [
+        8388608,
+        16777216
+      ]
+    ]
+  },
+  "packed_wins": 48,
+  "separate_wins": 17,
+  "exact_ties": 0
+}

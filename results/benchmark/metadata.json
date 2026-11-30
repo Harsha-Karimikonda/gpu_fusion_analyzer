@@ -1,0 +1,28 @@
+{
+  "started_utc": "2026-11-26T16:34:31.994358+00:00",
+  "mode": "nccl",
+  "smoke": false,
+  "dtype": "float32",
+  "world_size": 2,
+  "warmups": 20,
+  "samples": 100,
+  "phase_samples": 30,
+  "benchmark_sha256": "3669ff840d5cc5e6a5e982c98d5b2fba3ea66940554d48b22983ff4b1a0415d1",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "nccl": [
+    2,
+    27,
+    3
+  ],
+  "gpu_names": [
+    "NVIDIA H100 80GB HBM3",
+    "NVIDIA H100 80GB HBM3"
+  ],
+  "nvidia_smi": "Thu Nov 26 16:34:32 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 620.70.06              KMD Version: 620.70.06     CUDA UMD Version: 13.5     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA H100 80GB HBM3          On  |   00000000:97:00.0 Off |                    0 |\n| N/A   30C    P0            105W /  700W |     993MiB /  81559MiB |      6%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n|   1  NVIDIA H100 80GB HBM3          On  |   00000000:CA:00.0 Off |                    0 |\n| N/A   24C    P0            111W /  700W |     995MiB /  81559MiB |      6%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A               1      C   /bin/dumb-init                          984MiB |\n|    1   N/A  N/A               1      C   /bin/dumb-init                          986MiB |\n+-----------------------------------------------------------------------------------------+",
+  "topology": "Command '('nvidia-smi', 'topo', '-m')' returned non-zero exit status 255.",
+  "nccl_env": {
+    "NCCL_VERSION": "2.25.1-1"
+  },
+  "correctness": "passed"
+}
