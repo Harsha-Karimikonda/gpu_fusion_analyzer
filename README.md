@@ -57,9 +57,9 @@ The results quantify isolated batches on the recorded topology. All inputs are r
 
 ## Single-GPU transfer results
 
-On one A100 40 GB, separate host-to-device copies beat explicit packing in all 65 configurations. For eight 64 KiB tensors, median latency was 59.5 µs for separate copies, 88.4 µs for packed copies, and 32.9 µs with already-contiguous buffers. The model correctly chose separate copies for all 20 held-out configurations, matching the accuracy of always choosing separate copies on that split.
+On one NVIDIA A100-SXM4-80GB, separate host-to-device copies beat explicit packing in all 65 configurations. For eight 64 KiB tensors, median latency was 59.5 µs for separate copies, 88.4 µs for packed copies, and 32.9 µs with already-contiguous buffers. The model correctly chose separate copies for all 20 held-out configurations, matching the accuracy of always choosing separate copies on that split.
 
-[Raw transfer CSV](results/h2d/raw.csv) · [Transfer latency](results/h2d/latency.png) · [Transfer break-even heatmap](results/h2d/break_even.png)
+[GPU metadata](results/h2d/metadata.json) · [Raw transfer CSV](results/h2d/raw.csv) · [Transfer latency](results/h2d/latency.png) · [Transfer break-even heatmap](results/h2d/break_even.png)
 
 ## Reproduce
 
@@ -76,7 +76,7 @@ python scripts/analyze.py results/repro-nccl
 
 Set `FUSION_NCCL_GPUS` to a comma-separated list of Modal GPU-pair specifications to select a different pair. For example, `FUSION_NCCL_GPUS="H100!:2"` requests two H100s with automatic upgrades disabled.
 
-For the single-GPU CUDA host-to-device experiment, run the Modal launcher with `--stage h2d-smoke --output results/repro-h2d-smoke` and `--stage h2d --output results/repro-h2d`, then analyze `results/repro-h2d`. This measures pinned-host transfer granularity. Packed H2D includes CPU packing into a reusable pinned staging buffer, one transfer, and GPU unpacking. All GPU destinations are preallocated.
+For the single-GPU CUDA host-to-device experiment, run the Modal launcher with `--stage h2d-smoke --output results/repro-h2d-smoke` and `--stage h2d --output results/repro-h2d`, then analyze `results/repro-h2d`. The launcher requests one A100 80 GB to match the recorded hardware. This measures pinned-host transfer granularity. Packed H2D includes CPU packing into a reusable pinned staging buffer, one transfer, and GPU unpacking. All GPU destinations are preallocated.
 
 ## Artifacts
 

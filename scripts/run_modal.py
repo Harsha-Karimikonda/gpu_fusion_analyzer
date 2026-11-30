@@ -54,7 +54,7 @@ def nccl(smoke: bool):
     return run("nccl", smoke)
 
 
-@app.function(image=image, gpu="A100-40GB", cpu=8, memory=16384, timeout=1800)
+@app.function(image=image, gpu="A100-80GB", cpu=8, memory=16384, timeout=1800)
 def h2d(smoke: bool):
     return run("h2d", smoke)
 
